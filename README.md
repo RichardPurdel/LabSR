@@ -77,9 +77,44 @@ Asocierea are sens atât din punct de vedere al metadatelor, cât și al conțin
 
 ---
 
-## 6. Instrucțiuni de Rulare
+## 6. Interacțiuni și Recomandări Personalizate în Recombee (Laborator 6)
+
+Generarea utilizatorilor, trimiterea interacțiunilor de vizualizare și obținerea recomandărilor personalizate sunt implementate în scriptul `recombee_interactions.py`.
+
+### Detalii de implementare:
+1. **Validarea ID-urilor din catalog:** S-au încărcat toate cele 187 de identificatoare valide (`manga_1` .. `manga_187`) corespunzătoare item-urilor existente în Recombee.
+2. **Utilizatori și interacțiuni (`AddDetailView`):** S-au creat 20 de utilizatori sintetici (`user_001` .. `user_020`) și un utilizator demonstrativ (`demo_user`) cu 3 vizualizări inițiale (`manga_1`, `manga_2`, `manga_3`), generându-se în total **153 de interacțiuni** de tip `DetailView` cu `cascade_create=True`.
+3. **Optimizare prin Batch:** Interacțiunile au fost trimise către Recombee în 2 loturi (`Batch` de 100 + 53 cereri `AddDetailView`).
+4. **Motorul de recomandare (`RecommendItemsToUser`):** S-au solicitat 5 recomandări personalizate pentru `demo_user` cu `return_properties=True` și s-a confirmat înregistrarea celor 21 de utilizatori și a vizualizărilor (`13x Views` pentru `demo_user`) în **Recombee Admin UI**.
+
+### Exemplu de Recomandări Obținute (`demo_user`):
+
+| Loc | Item ID | Titlu | Autor(i) | Demografie | Editură | Volume | Vânzări (mil.) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :---: | :---: |
+| **1** | `manga_187` | **Weed** | Yoshihiro Takahashi | Seinen | Nihon Bungeisha | 60 | 20.0 |
+| **2** | `manga_17` | **The Kindaichi Case Files** | Yōzaburō Kanari, Seimaru Amagi, Fumiya Satō | Shōnen/Seinen | Kodansha | 90 | 100.0 |
+| **3** | `manga_77` | **Shaman King** | Hiroyuki Takei | Shōnen | Shueisha/Kodansha | 33 | 38.0 |
+| **4** | `manga_95` | **Bastard‼** | Kazushi Hagiwara | Shōnen/Seinen | Shueisha | 27 | 30.0 |
+| **5** | `manga_102` | **One-Punch Man** | One, Yusuke Murata | Seinen | Shueisha | 26 | 30.0 |
+
+---
+
+## 7. Instrucțiuni de Rulare
 
 ### Cerințe preliminare
 Instalați pachetele necesare:
 ```bash
 pip install pandas numpy scikit-learn matplotlib seaborn recombee-api-client
+
+# 1. Definirea proprietăților în Recombee (Lab 2)
+python recombee_properties.py
+
+# 2. Încărcarea catalogului de 187 serii manga (Lab 3)
+python recombee_items.py
+
+# 3. Calculul similarității cosinus și generarea heatmap-ului (Lab 5)
+python cosine_similarity_manga.py
+
+# 4. Trimiterea interacțiunilor și generarea recomandărilor Recombee (Lab 6)
+python recombee_interactions.py
+```
